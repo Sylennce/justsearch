@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="JustSearch">
+<meta name="theme-color" content="#0f0f0f">
+<title>JustSearch</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-180.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="key-overlay" class="overlay hidden">
+  <div class="overlay-card">
+    <h2>YouTube API key</h2>
+    <p>Paste your YouTube Data API v3 key. It is stored only on this device.</p>
+    <input id="key-input" type="text" autocapitalize="off" autocorrect="off"
+           spellcheck="false" placeholder="AIza...">
+    <button id="key-save" type="button">Save</button>
+  </div>
+</div>
+
+<div id="search-view">
+  <header>
+    <form id="search-form">
+      <input id="search-input" type="search" placeholder="Search YouTube"
+             autocomplete="off" enterkeyhint="search">
+    </form>
+    <button id="settings-btn" type="button" aria-label="API key settings">&#9881;</button>
+  </header>
+  <div id="status" class="hidden"></div>
+  <ul id="results-list"></ul>
+  <button id="more-btn" class="hidden" type="button">More results</button>
+</div>
+
+<div id="player-view" class="hidden">
+  <button id="back-btn" type="button">&#8249; Back to results</button>
+  <div id="player-host"></div>
+  <div id="player-title"></div>
+</div>
+
+<script src="logic.js"></script>
+<script src="mock-data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
