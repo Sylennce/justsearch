@@ -42,7 +42,7 @@
   - `JS.mergeResults(searchJson, videosJson) -> Array<{id, title, channel, thumbnail, duration, views, publishedAt}>` — `searchJson`/`videosJson` are raw YouTube API response bodies; order follows `searchJson`; search items with no matching video entry are dropped.
   - `JS.classifyApiError(status: number, body: object|null) -> 'bad-key'|'quota'|'other'`.
 
-- [ ] **Step 1: Write the failing tests**
+- [x] **Step 1: Write the failing tests**
 
 Create `test/logic.test.cjs`:
 
@@ -143,7 +143,7 @@ test('classifyApiError', () => {
 });
 ```
 
-- [ ] **Step 2: Run tests to verify they fail**
+- [x] **Step 2: Run tests to verify they fail**
 
 ```bash
 cd "/Users/keen_mac/Desktop/Claude Projects/Assistant/JustSearch"
@@ -153,7 +153,7 @@ node --test test/
 
 Expected: FAIL — `Cannot find module '../logic.js'`.
 
-- [ ] **Step 3: Write `logic.js`**
+- [x] **Step 3: Write `logic.js`**
 
 ```js
 /* Pure logic for JustSearch. Loaded as a plain script in the browser (global JS)
@@ -267,7 +267,7 @@ Expected: FAIL — `Cannot find module '../logic.js'`.
 })();
 ```
 
-- [ ] **Step 4: Run tests to verify they pass**
+- [x] **Step 4: Run tests to verify they pass**
 
 ```bash
 cd "/Users/keen_mac/Desktop/Claude Projects/Assistant/JustSearch"
@@ -277,7 +277,7 @@ node --test test/
 
 Expected: `# pass 8`, `# fail 0`.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 cd "/Users/keen_mac/Desktop/Claude Projects/Assistant/JustSearch"
@@ -298,13 +298,13 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 - Consumes: `logic.js` from Task 1 (script tag only).
 - Produces: the DOM contract Task 3 wires up. Exact element ids: `key-overlay`, `key-input`, `key-save`, `search-view`, `search-form`, `search-input`, `settings-btn`, `status`, `results-list`, `more-btn`, `player-view`, `back-btn`, `player-host`, `player-title`. Class `hidden` (display:none) toggles visibility; `player-view`, `more-btn`, `status`, `key-overlay` start hidden.
 
-- [ ] **Step 1: Write `.gitignore`**
+- [x] **Step 1: Write `.gitignore`**
 
 ```
 .DS_Store
 ```
 
-- [ ] **Step 2: Write `index.html`**
+- [x] **Step 2: Write `index.html`**
 
 ```html
 <!DOCTYPE html>
@@ -360,7 +360,7 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 </html>
 ```
 
-- [ ] **Step 3: Write `style.css`**
+- [x] **Step 3: Write `style.css`**
 
 ```css
 :root { color-scheme: dark; }
@@ -436,7 +436,7 @@ header {
 }
 ```
 
-- [ ] **Step 4: Write `manifest.webmanifest`**
+- [x] **Step 4: Write `manifest.webmanifest`**
 
 ```json
 {
@@ -453,14 +453,14 @@ header {
 }
 ```
 
-- [ ] **Step 5: Create empty `app.js` and `mock-data.js`** (so the script tags resolve; Task 3 fills them)
+- [x] **Step 5: Create empty `app.js` and `mock-data.js`** (so the script tags resolve; Task 3 fills them)
 
 ```bash
 cd "/Users/keen_mac/Desktop/Claude Projects/Assistant/JustSearch"
 touch app.js mock-data.js
 ```
 
-- [ ] **Step 6: Generate icons**
+- [x] **Step 6: Generate icons**
 
 Write `gen-icons.py`:
 
@@ -494,7 +494,7 @@ python3 gen-icons.py
 
 Expected: prints `done`; `icon-512.png` and `icon-180.png` exist. (If pip install fails on the network, re-run once; Pillow 3.9 wheels exist for macOS.)
 
-- [ ] **Step 7: Verify the shell in a browser**
+- [x] **Step 7: Verify the shell in a browser**
 
 ```bash
 cd "/Users/keen_mac/Desktop/Claude Projects/Assistant/JustSearch"
@@ -505,7 +505,7 @@ python3 -m http.server 8123
 
 Expected: a dark page with a "Search YouTube" input and gear button, an empty results area, **no videos and no other content**; player view and key overlay not visible. Also `curl -s -o /dev/null -w "%{http_code}" http://localhost:8123/icon-180.png` → `200`, same for `manifest.webmanifest`.
 
-- [ ] **Step 8: Commit**
+- [x] **Step 8: Commit**
 
 ```bash
 cd "/Users/keen_mac/Desktop/Claude Projects/Assistant/JustSearch"
@@ -526,7 +526,7 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 - Consumes: global `JS` from `logic.js` (Task 1 signatures) and the DOM ids from Task 2 (`key-overlay`, `key-input`, `key-save`, `search-view`, `search-form`, `search-input`, `settings-btn`, `status`, `results-list`, `more-btn`, `player-view`, `back-btn`, `player-host`, `player-title`; class `hidden`).
 - Produces: the finished app. Mock mode: `?mock=1` serves canned results without a key or network; `?mock=1&err=quota|bad-key|network|other` makes search fail with that error type (for testing error UI).
 
-- [ ] **Step 1: Write `mock-data.js`**
+- [x] **Step 1: Write `mock-data.js`**
 
 ```js
 /* Canned YouTube API response bodies for ?mock=1 (same shapes as the real API). */
@@ -572,7 +572,7 @@ var MOCK_DATA = (function () {
 })();
 ```
 
-- [ ] **Step 2: Write `app.js`**
+- [x] **Step 2: Write `app.js`**
 
 ```js
 (function () {
@@ -732,7 +732,7 @@ var MOCK_DATA = (function () {
 })();
 ```
 
-- [ ] **Step 3: Verify in the browser (mock mode)**
+- [x] **Step 3: Verify in the browser (mock mode)**
 
 Serve as in Task 2 Step 7 (`python3 -m http.server 8123` from the repo root, background). Playwright checks, in order:
 
@@ -745,7 +745,7 @@ Serve as in Task 2 Step 7 (`python3 -m http.server 8123` from the repo root, bac
 7. `browser_navigate` → `http://localhost:8123/?mock=1&err=network`, search `x`. Expected: "No connection. Check your internet and try again."
 8. Key overlay: `browser_evaluate` `localStorage.removeItem('yt_api_key')`, `browser_navigate` → `http://localhost:8123/` (no mock), search `x`. Expected: key overlay appears, no fetch attempted. Type `FAKEKEY` in the key input, click Save → overlay closes. Search `x` again → real fetch fires and fails → expected status: "Your API key was rejected. Tap ⚙ to re-enter it." and the overlay reopens. Then `browser_evaluate` `localStorage.removeItem('yt_api_key')` to clean up.
 
-- [ ] **Step 4: Run unit tests again (regression)**
+- [x] **Step 4: Run unit tests again (regression)**
 
 ```bash
 cd "/Users/keen_mac/Desktop/Claude Projects/Assistant/JustSearch"
@@ -755,7 +755,7 @@ node --test test/
 
 Expected: `# pass 8`, `# fail 0`.
 
-- [ ] **Step 5: Commit**
+- [x] **Step 5: Commit**
 
 ```bash
 cd "/Users/keen_mac/Desktop/Claude Projects/Assistant/JustSearch"
@@ -775,7 +775,7 @@ Co-Authored-By: Claude Fable 5 <noreply@anthropic.com>"
 - Consumes: the committed site from Tasks 1–3; GitHub token already in the macOS keychain (`git credential fill`).
 - Produces: public repo `justsearch` under the user's GitHub account; live site at `https://<login>.github.io/justsearch/`.
 
-- [ ] **Step 1: Resolve token and GitHub login**
+- [x] **Step 1: Resolve token and GitHub login**
 
 ```bash
 TOKEN=$(printf "protocol=https\nhost=github.com\n\n" | git credential fill | sed -n 's/^password=//p')
@@ -785,7 +785,7 @@ echo "login: $LOGIN"
 
 Expected: a non-empty GitHub username. **Never echo the token itself.** If `LOGIN` is empty, the keychain token is dead or scope-less — STOP and ask the user to create a classic personal access token with `repo` scope (github.com → Settings → Developer settings), then store it via one manual `git push`.
 
-- [ ] **Step 2: Create the public repo**
+- [x] **Step 2: Create the public repo**
 
 ```bash
 curl -s -X POST -H "Authorization: token $TOKEN" -H "Accept: application/vnd.github+json" \
@@ -796,7 +796,7 @@ curl -s -X POST -H "Authorization: token $TOKEN" -H "Accept: application/vnd.git
 
 Expected: `<login>/justsearch`. If "name already exists", that's fine — continue.
 
-- [ ] **Step 3: Push**
+- [x] **Step 3: Push**
 
 ```bash
 cd "/Users/keen_mac/Desktop/Claude Projects/Assistant/JustSearch"
@@ -806,7 +806,7 @@ git push -u origin main
 
 Expected: `main -> main` push success (credential helper supplies the keychain token).
 
-- [ ] **Step 4: Enable GitHub Pages on main branch root**
+- [x] **Step 4: Enable GitHub Pages on main branch root**
 
 ```bash
 curl -s -X POST -H "Authorization: token $TOKEN" -H "Accept: application/vnd.github+json" \
@@ -817,7 +817,7 @@ curl -s -X POST -H "Authorization: token $TOKEN" -H "Accept: application/vnd.git
 
 Expected: `https://<login>.github.io/justsearch/`. If the API refuses (fine-grained token without Pages permission), fall back to the browser: open `https://github.com/<login>/justsearch/settings/pages` in Chrome (user is logged in) and set Source = `main` / `/ (root)`.
 
-- [ ] **Step 5: Wait for the site to go live**
+- [x] **Step 5: Wait for the site to go live**
 
 ```bash
 for i in $(seq 1 30); do
@@ -830,11 +830,11 @@ done
 
 Expected: `200` within ~5 minutes (first Pages build can be slow).
 
-- [ ] **Step 6: Smoke-test the live URL in mock mode**
+- [x] **Step 6: Smoke-test the live URL in mock mode**
 
 Playwright: `browser_navigate` → `https://<login>.github.io/justsearch/?mock=1`, search `test`. Expected: same 3 mock results as local; click one → player loads (YouTube embed actually plays here since it's a real https origin).
 
-- [ ] **Step 7: Commit nothing — verify clean tree**
+- [x] **Step 7: Commit nothing — verify clean tree**
 
 ```bash
 cd "/Users/keen_mac/Desktop/Claude Projects/Assistant/JustSearch"
@@ -853,7 +853,7 @@ This task is interactive: the main session walks the user through it in their br
 - Consumes: live site `https://<login>.github.io/justsearch/` from Task 4.
 - Produces: a working installed app with a referrer-restricted API key.
 
-- [ ] **Step 1: Create the API key together (Chrome, user's Google account)**
+- [x] **Step 1: Create the API key together (Chrome, user's Google account)**
 
 Using claude-in-chrome with the user present, at `https://console.cloud.google.com`:
 1. Create project `justsearch` (or reuse an existing personal project).
@@ -861,15 +861,15 @@ Using claude-in-chrome with the user present, at `https://console.cloud.google.c
 3. APIs & Services → Credentials → Create credentials → **API key**.
 4. Edit the key → Application restrictions = **Websites** → add `https://<login>.github.io/*` → API restrictions = **YouTube Data API v3** only → Save.
 
-- [ ] **Step 2: Verify the key works from the live origin**
+- [x] **Step 2: Verify the key works from the live origin**
 
 In Chrome (not curl — the key is referrer-restricted), open `https://<login>.github.io/justsearch/`, paste the key when prompted, search something real (e.g. "how to sharpen a knife"). Expected: real results render; tapping one plays.
 
-- [ ] **Step 3: Install on the iPhone (user does this on the phone)**
+- [x] **Step 3: Install on the iPhone (user does this on the phone)**
 
 Tell the user: open the URL in **Safari** on the iPhone → Share → **Add to Home Screen** → open from the icon → paste the API key once when prompted → run one real search to confirm. Note for the user: if the app ever asks for the key again (iOS occasionally clears site storage), just paste the same key — it's in their Google Cloud console.
 
-- [ ] **Step 4: Record the key location for the user**
+- [x] **Step 4: Record the key location for the user**
 
 Add a `README.md` to the repo root:
 
